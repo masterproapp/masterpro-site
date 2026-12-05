@@ -1647,6 +1647,36 @@
 </header>
 
 <!-- ───── Hero ───── -->
+<!-- Delivery delay notice (all states, appliance program) -->
+<style>
+  .mpd-notice{background:var(--cream);color:var(--ink);border-left:6px solid var(--orange);border-bottom:1px solid var(--line)}
+  .mpd-notice .mpd-in{max-width:1000px;margin:0 auto;padding:12px 24px 14px;font-family:"IBM Plex Sans",sans-serif;font-size:15px;line-height:1.45}
+  .mpd-notice .mpd-msg{margin:0}
+  .mpd-notice .mpd-msg b{display:inline-block;padding:1px 9px;margin-right:4px;border-radius:5px;background:var(--orange);color:#fff;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:16px;animation:mpdFlash 1.2s ease-in-out infinite}
+  @keyframes mpdFlash{0%,100%{opacity:1}50%{opacity:.2}}
+  @media (prefers-reduced-motion:reduce){.mpd-notice .mpd-msg b{animation:none}}
+  .mpd-notice .mpd-k{margin:10px 0 6px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .mpd-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .mpd-steps li{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.35}
+  .mpd-steps .mpd-n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-family:"Archivo Black",sans-serif;font-size:12px;display:flex;align-items:center;justify-content:center}
+  @media (max-width:760px){.mpd-steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.mpd-notice .mpd-in{padding:10px 16px 12px;font-size:13px}}
+  @media (max-width:420px){.mpd-steps{grid-template-columns:1fr}}
+</style>
+<div class="mpd-notice appliance-only" role="note">
+  <div class="mpd-in">
+    <p class="mpd-msg"><b>Heads up:</b> Temco deliveries are running late and many units arrive damaged. We schedule installs only after delivery, to avoid extra trip charges. Ask customers to open the box with the delivery team on delivery day. We aim for Home Depot's 48-hour window, but can't guarantee it in this busy season.</p>
+    <div class="mpd-k">At the register</div>
+    <ol class="mpd-steps">
+      <li><span class="mpd-n">1</span><span>Tell the customer the install is booked <strong>after delivery</strong>.</span></li>
+      <li><span class="mpd-n">2</span><span>Put the <strong>delivery date</strong> in the PO notes.</span></li>
+      <li><span class="mpd-n">3</span><span>Customer <strong>opens the box</strong> with the delivery team and checks for damage.</span></li>
+      <li><span class="mpd-n">4</span><span>MasterPro <strong>follows up</strong> to schedule the install.</span></li>
+    </ol>
+  </div>
+</div>
+<!-- /Delivery delay notice -->
+
 <!-- Book a measure banner (California only) -->
 <style>
   .mpb-banner{display:block;background:var(--orange);color:#1a1a1a;text-decoration:none}
@@ -2141,7 +2171,7 @@
       </div>
       <div class="tip">
         <div class="tip-q"><span class="qmark">Q</span><span>"How fast will they come out?"</span></div>
-        <div class="tip-a">MasterPro reaches out within <strong>1 business day</strong> of the order being placed. Most installs are scheduled within the first available delivery window — usually 3–7 days depending on appliance availability and the customer's preferred slot.</div>
+        <div class="tip-a">Most installs are scheduled within the first available delivery window — usually 3–7 days depending on appliance availability and the customer's preferred slot.</div>
       </div>
       <div class="tip">
         <div class="tip-q"><span class="qmark">Q</span><span>"Can they take the old one away?"</span></div>
