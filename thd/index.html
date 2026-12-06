@@ -1647,55 +1647,80 @@
 </header>
 
 <!-- ───── Hero ───── -->
-<!-- Delivery delay notice (all states, appliance program) -->
+<!-- Register updates popup (appliance program; measure card California only) -->
 <style>
-  .mpd-notice{background:var(--cream);color:var(--ink);border-left:6px solid var(--orange);border-bottom:1px solid var(--line)}
-  .mpd-notice .mpd-in{max-width:1000px;margin:0 auto;padding:12px 24px 14px;font-family:"IBM Plex Sans",sans-serif;font-size:15px;line-height:1.45}
-  .mpd-notice .mpd-msg{margin:0}
-  .mpd-notice .mpd-msg b{display:inline-block;padding:1px 9px;margin-right:4px;border-radius:5px;background:var(--orange);color:#fff;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:16px;animation:mpdFlash 1.2s ease-in-out infinite}
-  @keyframes mpdFlash{0%,100%{opacity:1}50%{opacity:.2}}
-  @media (prefers-reduced-motion:reduce){.mpd-notice .mpd-msg b{animation:none}}
-  .mpd-notice .mpd-k{margin:10px 0 6px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-  .mpd-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .mpd-steps li{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.35}
-  .mpd-steps .mpd-n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-family:"Archivo Black",sans-serif;font-size:12px;display:flex;align-items:center;justify-content:center}
-  @media (max-width:760px){.mpd-steps{grid-template-columns:1fr 1fr}}
-  @media (max-width:600px){.mpd-notice .mpd-in{padding:10px 16px 12px;font-size:13px}}
-  @media (max-width:420px){.mpd-steps{grid-template-columns:1fr}}
+  .mpu-wrap{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,10,10,.62)}
+  body.mpu-open[data-program="appliance"] .mpu-wrap{display:flex}
+  .mpu{width:100%;max-width:640px;max-height:calc(100vh - 40px);overflow-y:auto;background:var(--cream);color:var(--ink);border-radius:14px;border-top:6px solid var(--orange);box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:"IBM Plex Sans",sans-serif}
+  .mpu-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 22px 6px}
+  .mpu-k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .mpu-x{border:0;background:none;font-size:26px;line-height:1;color:var(--ink-soft);cursor:pointer;padding:0 4px}
+  .mpu-bd{padding:6px 22px 4px;display:grid;gap:12px}
+  .mpu-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:10px;padding:14px 16px}
+  .mpu-tag{display:inline-block;padding:1px 9px;border-radius:5px;background:var(--orange);color:#fff;font-family:"Archivo Black",sans-serif;font-size:12px;letter-spacing:.02em;margin-bottom:8px}
+  .mpu-tag.blink{animation:mpuFlash 1.2s ease-in-out infinite}
+  @keyframes mpuFlash{0%,100%{opacity:1}50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.mpu-tag.blink{animation:none}}
+  .mpu-card h3{margin:0 0 6px;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:19px;line-height:1.2}
+  .mpu-card p{margin:0;font-size:14.5px;line-height:1.5}
+  .mpu-steps{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mpu-steps li{display:flex;gap:8px;align-items:flex-start;background:var(--cream);border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.35}
+  .mpu-n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-family:"Archivo Black",sans-serif;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .mpu-btn{display:inline-block;margin-top:12px;background:var(--orange);color:#fff;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border-radius:6px}
+  .mpu-btn:hover{background:var(--orange-deep)}
+  .mpu-ft{padding:14px 22px 18px;text-align:right}
+  .mpu-ok{border:0;background:var(--ink);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 22px;border-radius:6px;cursor:pointer}
+  .mpu-pill{position:fixed;right:18px;bottom:18px;z-index:140;display:none;border:0;background:var(--orange);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.3);cursor:pointer}
+  body[data-program="appliance"]:not(.mpu-open) .mpu-pill{display:block}
+  @media (max-width:560px){.mpu-steps{grid-template-columns:1fr}.mpu-hd,.mpu-bd,.mpu-ft{padding-left:16px;padding-right:16px}}
 </style>
-<div class="mpd-notice appliance-only" role="note">
-  <div class="mpd-in">
-    <p class="mpd-msg"><b>Heads up:</b> Temco deliveries are running late and many units arrive damaged. We schedule installs only after delivery, to avoid extra trip charges. Ask customers to open the box with the delivery team on delivery day. We aim for Home Depot's 48-hour window, but can't guarantee it in this busy season.</p>
-    <div class="mpd-k">At the register</div>
-    <ol class="mpd-steps">
-      <li><span class="mpd-n">1</span><span>Tell the customer the install is booked <strong>after delivery</strong>.</span></li>
-      <li><span class="mpd-n">2</span><span>Put the <strong>delivery date</strong> in the PO notes.</span></li>
-      <li><span class="mpd-n">3</span><span>Customer <strong>opens the box</strong> with the delivery team and checks for damage.</span></li>
-      <li><span class="mpd-n">4</span><span>MasterPro <strong>follows up</strong> to schedule the install.</span></li>
-    </ol>
+<div class="mpu-wrap" id="mpuWrap">
+  <div class="mpu" role="dialog" aria-modal="true" aria-labelledby="mpuTitle">
+    <div class="mpu-hd">
+      <span class="mpu-k" id="mpuTitle">Updates for the register</span>
+      <button type="button" class="mpu-x" data-mpu-close aria-label="Close">&times;</button>
+    </div>
+    <div class="mpu-bd">
+      <div class="mpu-card">
+        <span class="mpu-tag blink">Heads up</span>
+        <h3>Delivery update</h3>
+        <p>It's a busy season, so some appliance deliveries are taking longer than usual, and some units arrive damaged. To save your customers extra trip charges, we schedule the install once the appliance is home and checked. We work hard to install within 48 hours of delivery, but that window depends on the appliance arriving on time and undamaged, so we coordinate closely with home delivery to get your customer scheduled as fast as possible. Thank you for helping your customers know what to expect.</p>
+        <ol class="mpu-steps">
+          <li><span class="mpu-n">1</span><span>Tell the customer the install is booked <strong>after delivery</strong>.</span></li>
+          <li><span class="mpu-n">2</span><span>Put the <strong>delivery date</strong> in the PO notes.</span></li>
+          <li><span class="mpu-n">3</span><span>Customer <strong>opens the box</strong> with the delivery team and checks for damage.</span></li>
+          <li><span class="mpu-n">4</span><span>MasterPro <strong>follows up</strong> to schedule the install.</span></li>
+        </ol>
+      </div>
+      <div class="mpu-card ca-only">
+        <span class="mpu-tag">New</span>
+        <h3>Book a measure for your customer</h3>
+        <p>Right at the register: enter the PO and the customer's ZIP, then pick a day and window.</p>
+        <a class="mpu-btn" href="/thd/schedule" target="_blank" rel="noopener">Book a measure for your customer &rarr;</a>
+      </div>
+    </div>
+    <div class="mpu-ft"><button type="button" class="mpu-ok" data-mpu-close>Got it</button></div>
   </div>
 </div>
-<!-- /Delivery delay notice -->
-
-<!-- Book a measure banner (California only) -->
-<style>
-  .mpb-banner{display:block;background:var(--orange);color:#1a1a1a;text-decoration:none}
-  .mpb-banner .mpb-in{max-width:1000px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:"IBM Plex Sans",sans-serif;font-size:15px}
-  .mpb-banner b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:16px}
-  .mpb-banner .mpb-go{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:#1a1a1a;color:#fff;padding:8px 14px;border-radius:6px;white-space:nowrap}
-  .mpb-banner:hover .mpb-go{background:#000}
-  @media (max-width:600px){
-    .mpb-banner .mpb-in{padding:10px 16px;font-size:13px}
-    .mpb-banner .mpb-more{display:none}
-  }
-</style>
-<a class="mpb-banner ca-only" href="/thd/schedule" target="_blank" rel="noopener">
-  <div class="mpb-in">
-    <span><b>New: book the measure at the register.</b> <span class="mpb-more">Enter the PO and the customer's ZIP, pick a day and window.</span></span>
-    <span class="mpb-go">Book a measure &rarr;</span>
-  </div>
-</a>
-<!-- /Book a measure banner -->
+<button type="button" class="mpu-pill" id="mpuPill">Updates</button>
+<script>
+  (function () {
+    var wrap = document.getElementById('mpuWrap');
+    var pill = document.getElementById('mpuPill');
+    function open() { document.body.classList.add('mpu-open'); var ok = wrap.querySelector('.mpu-ok'); if (ok) ok.focus(); }
+    function close() { document.body.classList.remove('mpu-open'); }
+    document.querySelectorAll('.gate-card[data-set-program="appliance"]').forEach(function (el) {
+      el.addEventListener('click', function () { setTimeout(open, 0); });
+    });
+    wrap.querySelectorAll('[data-mpu-close]').forEach(function (el) { el.addEventListener('click', close); });
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    pill.addEventListener('click', open);
+    var sw = document.getElementById('progSwitch');
+    if (sw) sw.addEventListener('click', close);
+  })();
+</script>
+<!-- /Register updates popup -->
 
 <section class="hero">
   <div class="hero-inner">
