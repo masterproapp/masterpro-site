@@ -1211,18 +1211,31 @@
   }
   .gate-card.kb-card { border-color: var(--orange); }
 
-  /* ───── Gate: automatic scheduling news ───── */
-  .gate-news{max-width:640px;margin:0 auto 36px;text-align:left;background:var(--cream);color:var(--ink);border-radius:14px;border-top:6px solid var(--orange);padding:18px 22px 20px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-  .gate-news-tag{display:inline-block;padding:1px 9px;border-radius:5px;background:var(--orange);color:#fff;font-family:"Archivo Black",sans-serif;font-size:12px;letter-spacing:.02em;margin-bottom:8px;animation:gnFlash 1.2s ease-in-out infinite}
-  @keyframes gnFlash{0%,100%{opacity:1}50%{opacity:.25}}
-  @media (prefers-reduced-motion:reduce){.gate-news-tag{animation:none}}
-  .gate-news h2{margin:0 0 8px;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:24px;line-height:1.15;color:var(--ink)}
-  .gate-news h2 em{font-style:normal;color:var(--orange)}
-  .gate-news p{margin:0 0 10px;font-size:15px;line-height:1.5;color:var(--ink)}
-  .gate-news-say{background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.45}
-  .gate-news-say b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3px;font-weight:600}
-  .gate-news-ft{margin-top:10px;font-size:13px;color:var(--ink-soft)}
-  @media (max-width:560px){.gate-news{padding:16px 16px 18px}.gate-news h2{font-size:21px}}
+  /* ───── Gate: automatic scheduling news (sits under the measure question box) ───── */
+  .gate-news {
+    margin-top: 14px; text-align: left; border-radius: 12px; padding: 18px 22px 18px;
+    background:
+      radial-gradient(34% 170% at 14% 54%, #ffe6d2 0%, rgba(255,205,168,.5) 38%, rgba(255,255,255,0) 70%),
+      #fff;
+  }
+  .gate-news-h {
+    display: block; font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(16px, 1.75vw, 21px); line-height: 1.18;
+    color: #141414; letter-spacing: 0.005em; margin: 0 0 9px;
+  }
+  .gate-news-h em {
+    font-family: 'Caveat Brush', cursive;
+    font-style: normal; font-size: 1.62em; line-height: .9;
+    color: var(--orange); letter-spacing: 0.01em;
+    padding: 0 3px; position: relative; top: 3px;
+  }
+  .gate-news-s { display: block; font-size: 13.5px; line-height: 1.5; color: #5c564e; margin: 0; }
+  .gate-news-s strong { color: #2e2a25; }
+  .gate-news-say { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: #2e2a25; }
+  .gate-news-say b {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-right: 6px;
+  }
   /* ───── Gate: ask about a measure ───── */
   .ask-wrap { margin-top: 44px; text-align: left; }
 
@@ -1530,13 +1543,6 @@
     <div class="gate-eyebrow">// Sales Associate Portal</div>
     <h1 class="gate-title">Select your program to begin.</h1>
     <p class="gate-sub">Appliance installation and Kitchen &amp; Bath fixtures are separate programs with separate SKUs. Pick the one you're selling.</p>
-    <div class="gate-news" role="note" aria-label="Great news: scheduling is now automatic">
-      <span class="gate-news-tag">New</span>
-      <h2>Great news! <em>Customers now schedule themselves.</em></h2>
-      <p>Once MasterPro receives the PO, our system automatically emails and calls the customer so they can book their appointment based on our availability. No more calling to get it scheduled, and nothing gets delayed.</p>
-      <div class="gate-news-say"><b>Explain it at the register</b>Once we get your order, MasterPro will email and call you so you can pick your own appointment time. No need to call anyone.</div>
-      <div class="gate-news-ft">This is new, and fully integrated with the Home Depot system.</div>
-    </div>
     <div class="gate-group">
       <div class="gate-group-label mono">Appliance Installation</div>
       <div class="gate-options">
@@ -1634,6 +1640,11 @@
         </div>
       </div>
       </div>
+    </div>
+    <div class="gate-news" role="note" aria-label="Great news: scheduling is now automatic">
+      <p class="gate-news-h">GREAT NEWS: CUSTOMERS NOW <em>Schedule Themselves</em></p>
+      <p class="gate-news-s">Once MasterPro receives the PO, our system automatically emails and calls the customer so they can book their appointment based on our availability. No more calling to get it scheduled, and nothing gets delayed. <strong>This is new, and fully integrated with the Home Depot system.</strong></p>
+      <p class="gate-news-say"><b>Explain it at the register</b>Once we get your order, MasterPro will email and call you so you can pick your own appointment time. No need to call anyone.</p>
     </div>
   </div>
 </div>
