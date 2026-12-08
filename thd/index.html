@@ -1621,40 +1621,41 @@
 
 <!-- Great news pop-up: automatic customer scheduling (opens on /thd, once per visit) -->
 <style>
-  .gn-wrap{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:rgba(10,10,10,.72);overflow-y:auto}
+  .gn-wrap{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,10,.68);overflow-y:auto}
   body.gn-open .gn-wrap{display:flex}
-  .gn-circle{position:relative;flex:none;width:min(560px,92vw);aspect-ratio:1/1;border-radius:50%;
-    background:radial-gradient(circle at 32% 28%,#ff8a3d 0%,var(--orange) 46%,var(--orange-deep) 100%);
-    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-    padding:0 clamp(34px,11%,74px);box-shadow:0 24px 60px rgba(0,0,0,.5);animation:gnPop .45s cubic-bezier(.3,1.4,.5,1) both}
-  .gn-circle::before{content:"";position:absolute;inset:clamp(8px,2.4%,14px);border-radius:50%;border:2px dashed rgba(255,255,255,.65);pointer-events:none}
-  @keyframes gnPop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-  @media (prefers-reduced-motion:reduce){.gn-circle{animation:none}}
-  .gn-tag{display:inline-block;background:#141414;color:#fff;font-family:"Archivo Black",sans-serif;font-size:clamp(11px,2.2vw,13px);letter-spacing:.08em;padding:3px 12px;border-radius:999px;margin-bottom:clamp(6px,1.6vw,10px)}
-  .gn-h{margin:0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(26px,7.4vw,46px);line-height:1;letter-spacing:.01em;text-transform:uppercase}
-  .gn-h2{margin:clamp(2px,.8vw,6px) 0 clamp(6px,1.8vw,12px);font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(13px,3.2vw,19px);line-height:1.15;text-transform:uppercase}
-  .gn-h2 em{display:block;font-family:"Caveat Brush",cursive;font-style:normal;text-transform:none;font-size:2em;line-height:1;color:#fff3c4}
-  .gn-p{margin:0;font-family:"IBM Plex Sans",sans-serif;font-size:clamp(11.5px,2.9vw,15px);line-height:1.4}
-  .gn-p strong{display:block;margin-top:clamp(4px,1.2vw,8px)}
-  .gn-x{position:absolute;top:9%;right:9%;width:40px;height:40px;border-radius:50%;border:0;background:#141414;color:#fff;font-size:24px;line-height:1;cursor:pointer}
-  .gn-say{flex:none;width:min(560px,92vw);background:#fff;color:#141414;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-  .gn-say-t{flex:1 1 auto;font-family:"IBM Plex Sans",sans-serif;font-size:14px;line-height:1.45}
-  .gn-say-t b{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:3px}
-  .gn-ok{flex:none;border:0;background:#141414;color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:11px 20px;border-radius:6px;cursor:pointer}
-  @media (max-width:560px){.gn-say{flex-direction:column;align-items:stretch;gap:10px}.gn-x{width:34px;height:34px;font-size:20px;top:7%;right:7%}}
-  @media (max-width:430px){.gn-wrap{padding:8px}.gn-circle{width:96vw;padding:0 7%}.gn-say{width:96vw}.gn-p{font-size:11.5px;line-height:1.35}}
+  .gn-card{position:relative;flex:none;width:min(460px,100%);margin:auto;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);animation:gnIn .3s ease-out both}
+  @keyframes gnIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.gn-card{animation:none}}
+  .gn-band{height:8px;background:var(--orange)}
+  .gn-body{padding:30px 30px 26px}
+  .gn-tag{display:inline-block;background:var(--orange);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+  .gn-h{margin:16px 0 0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(34px,9vw,44px);line-height:1;color:var(--ink)}
+  .gn-h span{color:var(--orange)}
+  .gn-h2{margin:10px 0 0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(17px,4.6vw,20px);line-height:1.2;color:var(--orange)}
+  .gn-rule{width:44px;height:3px;background:var(--orange);border:0;margin:18px 0}
+  .gn-p{margin:0;font-family:"IBM Plex Sans",sans-serif;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+  .gn-p strong{display:block;margin-top:12px;color:var(--ink)}
+  .gn-say{margin-top:22px;background:var(--cream);border-left:4px solid var(--orange);border-radius:6px;padding:14px 16px;font-family:"IBM Plex Sans",sans-serif;font-size:14.5px;line-height:1.5;color:var(--ink)}
+  .gn-say b{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);margin-bottom:4px}
+  .gn-ok{display:block;width:100%;margin-top:22px;border:0;background:var(--orange);color:#fff;font-family:"Archivo Black",sans-serif;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:14px 20px;border-radius:8px;cursor:pointer}
+  .gn-ok:hover{background:var(--orange-deep)}
+  .gn-x{position:absolute;top:18px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:#f1ede4;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+  @media (max-width:430px){.gn-wrap{padding:10px}.gn-body{padding:26px 22px 22px}.gn-p{font-size:14.5px}}
 </style>
 <div class="gn-wrap" id="gnWrap" role="dialog" aria-modal="true" aria-labelledby="gnTitle">
-  <div class="gn-circle">
+  <div class="gn-card">
+    <div class="gn-band"></div>
     <button type="button" class="gn-x" data-gn-close aria-label="Close">&times;</button>
-    <span class="gn-tag">NEW</span>
-    <p class="gn-h" id="gnTitle">Great news!</p>
-    <p class="gn-h2">Customers now <em>schedule themselves</em></p>
-    <p class="gn-p">Once MasterPro receives the PO, our system automatically emails and calls the customer so they can book their appointment based on our availability. No more calling to get it scheduled, and nothing gets delayed. <strong>This is new, and fully integrated with the Home Depot system.</strong></p>
-  </div>
-  <div class="gn-say">
-    <div class="gn-say-t"><b>Explain it at the register</b>Once we get your order, MasterPro will email and call you so you can pick your own appointment time. No need to call anyone.</div>
-    <button type="button" class="gn-ok" data-gn-close>Got it</button>
+    <div class="gn-body">
+      <span class="gn-tag">New</span>
+      <p class="gn-h" id="gnTitle">Great news<span>!</span></p>
+      <p class="gn-h2">Customers now schedule themselves.</p>
+      <hr class="gn-rule">
+      <p class="gn-p">Once MasterPro receives the PO, our system automatically emails and calls the customer so they can book their appointment based on our availability. No more calling to get it scheduled, and nothing gets delayed. <strong>This is new, and fully integrated with the Home Depot system.</strong></p>
+      <div class="gn-say"><b>Explain it at the register</b>Once we get your order, MasterPro will email and call you so you can pick your own appointment time. No need to call anyone.</div>
+      <button type="button" class="gn-ok" data-gn-close>Got it</button>
+    </div>
   </div>
 </div>
 <script>
