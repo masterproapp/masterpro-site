@@ -1626,7 +1626,7 @@
   </div>
 </div>
 
-<!-- Great news pop-up: automatic customer scheduling (opens on /thd, once per visit) -->
+<!-- NEW pop-up for associates: automatic customer call + email (opens on /thd, once per visit) -->
 <style>
   .gn-wrap{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,10,.68);overflow-y:auto}
   body.gn-open .gn-wrap{display:flex}
@@ -1636,7 +1636,11 @@
   @media (prefers-reduced-motion:reduce){.gn-card{animation:none}}
   .gn-band{height:8px;background:var(--orange)}
   .gn-body{padding:30px 30px 26px}
-  .gn-tag{display:inline-block;background:var(--orange);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+  .gn-tag{display:inline-block;background:var(--orange);color:#fff;font-family:"Archivo Black",sans-serif;font-size:clamp(30px,8vw,40px);line-height:1;letter-spacing:.06em;text-transform:uppercase;padding:10px 20px 8px;border-radius:8px;animation:gnFlash 1.1s steps(1,end) infinite}
+  @keyframes gnFlash{0%,100%{background:var(--orange);color:#fff}50%{background:#141414;color:var(--orange)}}
+  @media (prefers-reduced-motion:reduce){.gn-tag{animation:none}}
+  .gn-lead{margin:20px 0 0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(19px,5vw,23px);line-height:1.3;color:var(--ink)}
+  .gn-lead b{font-weight:400;color:var(--orange)}
   .gn-h{margin:16px 0 0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(34px,9vw,44px);line-height:1;color:var(--ink)}
   .gn-h span{color:var(--orange)}
   .gn-h2{margin:10px 0 0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(17px,4.6vw,20px);line-height:1.2;color:var(--orange)}
@@ -1655,12 +1659,10 @@
     <div class="gn-band"></div>
     <button type="button" class="gn-x" data-gn-close aria-label="Close">&times;</button>
     <div class="gn-body">
-      <span class="gn-tag">New</span>
-      <p class="gn-h" id="gnTitle">Great news<span>!</span></p>
-      <p class="gn-h2">Customers now schedule themselves.</p>
+      <span class="gn-tag" id="gnTitle">New</span>
+      <p class="gn-lead">Customers will receive a call and email <b>within 24 hours</b> of the purchase.</p>
       <hr class="gn-rule">
-      <p class="gn-p">Once MasterPro receives the PO, our system automatically emails and calls the customer so they can book their appointment based on our availability. No more calling to get it scheduled, and nothing gets delayed. <strong>This is new, and fully integrated with the Home Depot system.</strong></p>
-      <div class="gn-say"><b>Explain it at the register</b>Once we get your order, MasterPro will email and call you so you can pick your own appointment time. No need to call anyone.</div>
+      <p class="gn-p">This is automatic, so if they haven't, please ask them to check their mailboxes.</p>
       <button type="button" class="gn-ok" data-gn-close>Got it</button>
     </div>
   </div>
