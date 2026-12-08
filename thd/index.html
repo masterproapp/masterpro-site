@@ -1626,7 +1626,7 @@
   </div>
 </div>
 
-<!-- NEW pop-up for associates: automatic customer call + email (opens on /thd, once per visit) -->
+<!-- NEW pop-up for associates: automatic customer call + email (opens every time /thd is opened) -->
 <style>
   .gn-wrap{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,10,.68);overflow-y:auto}
   body.gn-open .gn-wrap{display:flex}
@@ -1671,13 +1671,11 @@
   (function () {
     var wrap = document.getElementById('gnWrap');
     if (!wrap) return;
-    var KEY = 'mpGreatNewsSeen';
-    function close() { document.body.classList.remove('gn-open'); try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
+    function close() { document.body.classList.remove('gn-open'); }
     wrap.querySelectorAll('[data-gn-close]').forEach(function (el) { el.addEventListener('click', close); });
     wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('gn-open')) close(); });
-    var seen = false; try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
-    if (!seen) { document.body.classList.add('gn-open'); var ok = wrap.querySelector('.gn-ok'); if (ok) ok.focus(); }
+    document.body.classList.add('gn-open'); var ok = wrap.querySelector('.gn-ok'); if (ok) ok.focus();
   })();
 </script>
 <div class="portal-shell">
