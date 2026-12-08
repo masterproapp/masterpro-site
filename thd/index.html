@@ -1211,31 +1211,6 @@
   }
   .gate-card.kb-card { border-color: var(--orange); }
 
-  /* ───── Gate: automatic scheduling news (sits under the measure question box) ───── */
-  .gate-news {
-    margin-top: 14px; text-align: left; border-radius: 12px; padding: 18px 22px 18px;
-    background:
-      radial-gradient(34% 170% at 14% 54%, #ffe6d2 0%, rgba(255,205,168,.5) 38%, rgba(255,255,255,0) 70%),
-      #fff;
-  }
-  .gate-news-h {
-    display: block; font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(16px, 1.75vw, 21px); line-height: 1.18;
-    color: #141414; letter-spacing: 0.005em; margin: 0 0 9px;
-  }
-  .gate-news-h em {
-    font-family: 'Caveat Brush', cursive;
-    font-style: normal; font-size: 1.62em; line-height: .9;
-    color: var(--orange); letter-spacing: 0.01em;
-    padding: 0 3px; position: relative; top: 3px;
-  }
-  .gate-news-s { display: block; font-size: 13.5px; line-height: 1.5; color: #5c564e; margin: 0; }
-  .gate-news-s strong { color: #2e2a25; }
-  .gate-news-say { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: #2e2a25; }
-  .gate-news-say b {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-right: 6px;
-  }
   /* ───── Gate: ask about a measure ───── */
   .ask-wrap { margin-top: 44px; text-align: left; }
 
@@ -1641,14 +1616,59 @@
       </div>
       </div>
     </div>
-    <div class="gate-news" role="note" aria-label="Great news: scheduling is now automatic">
-      <p class="gate-news-h">GREAT NEWS: CUSTOMERS NOW <em>Schedule Themselves</em></p>
-      <p class="gate-news-s">Once MasterPro receives the PO, our system automatically emails and calls the customer so they can book their appointment based on our availability. No more calling to get it scheduled, and nothing gets delayed. <strong>This is new, and fully integrated with the Home Depot system.</strong></p>
-      <p class="gate-news-say"><b>Explain it at the register</b>Once we get your order, MasterPro will email and call you so you can pick your own appointment time. No need to call anyone.</p>
-    </div>
   </div>
 </div>
 
+<!-- Great news pop-up: automatic customer scheduling (opens on /thd, once per visit) -->
+<style>
+  .gn-wrap{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:rgba(10,10,10,.72);overflow-y:auto}
+  body.gn-open .gn-wrap{display:flex}
+  .gn-circle{position:relative;flex:none;width:min(560px,92vw);aspect-ratio:1/1;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#ff8a3d 0%,var(--orange) 46%,var(--orange-deep) 100%);
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:0 clamp(34px,11%,74px);box-shadow:0 24px 60px rgba(0,0,0,.5);animation:gnPop .45s cubic-bezier(.3,1.4,.5,1) both}
+  .gn-circle::before{content:"";position:absolute;inset:clamp(8px,2.4%,14px);border-radius:50%;border:2px dashed rgba(255,255,255,.65);pointer-events:none}
+  @keyframes gnPop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.gn-circle{animation:none}}
+  .gn-tag{display:inline-block;background:#141414;color:#fff;font-family:"Archivo Black",sans-serif;font-size:clamp(11px,2.2vw,13px);letter-spacing:.08em;padding:3px 12px;border-radius:999px;margin-bottom:clamp(6px,1.6vw,10px)}
+  .gn-h{margin:0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(26px,7.4vw,46px);line-height:1;letter-spacing:.01em;text-transform:uppercase}
+  .gn-h2{margin:clamp(2px,.8vw,6px) 0 clamp(6px,1.8vw,12px);font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(13px,3.2vw,19px);line-height:1.15;text-transform:uppercase}
+  .gn-h2 em{display:block;font-family:"Caveat Brush",cursive;font-style:normal;text-transform:none;font-size:2em;line-height:1;color:#fff3c4}
+  .gn-p{margin:0;font-family:"IBM Plex Sans",sans-serif;font-size:clamp(11.5px,2.9vw,15px);line-height:1.4}
+  .gn-p strong{display:block;margin-top:clamp(4px,1.2vw,8px)}
+  .gn-x{position:absolute;top:9%;right:9%;width:40px;height:40px;border-radius:50%;border:0;background:#141414;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+  .gn-say{flex:none;width:min(560px,92vw);background:#fff;color:#141414;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .gn-say-t{flex:1 1 auto;font-family:"IBM Plex Sans",sans-serif;font-size:14px;line-height:1.45}
+  .gn-say-t b{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:3px}
+  .gn-ok{flex:none;border:0;background:#141414;color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:11px 20px;border-radius:6px;cursor:pointer}
+  @media (max-width:560px){.gn-say{flex-direction:column;align-items:stretch;gap:10px}.gn-x{width:34px;height:34px;font-size:20px;top:7%;right:7%}}
+</style>
+<div class="gn-wrap" id="gnWrap" role="dialog" aria-modal="true" aria-labelledby="gnTitle">
+  <div class="gn-circle">
+    <button type="button" class="gn-x" data-gn-close aria-label="Close">&times;</button>
+    <span class="gn-tag">NEW</span>
+    <p class="gn-h" id="gnTitle">Great news!</p>
+    <p class="gn-h2">Customers now <em>schedule themselves</em></p>
+    <p class="gn-p">Once MasterPro receives the PO, our system automatically emails and calls the customer so they can book their appointment based on our availability. No more calling to get it scheduled, and nothing gets delayed. <strong>This is new, and fully integrated with the Home Depot system.</strong></p>
+  </div>
+  <div class="gn-say">
+    <div class="gn-say-t"><b>Explain it at the register</b>Once we get your order, MasterPro will email and call you so you can pick your own appointment time. No need to call anyone.</div>
+    <button type="button" class="gn-ok" data-gn-close>Got it</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var wrap = document.getElementById('gnWrap');
+    if (!wrap) return;
+    var KEY = 'mpGreatNewsSeen';
+    function close() { document.body.classList.remove('gn-open'); try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
+    wrap.querySelectorAll('[data-gn-close]').forEach(function (el) { el.addEventListener('click', close); });
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('gn-open')) close(); });
+    var seen = false; try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (!seen) { document.body.classList.add('gn-open'); var ok = wrap.querySelector('.gn-ok'); if (ok) ok.focus(); }
+  })();
+</script>
 <div class="portal-shell">
 
 <!-- ───── Top Nav ───── -->
