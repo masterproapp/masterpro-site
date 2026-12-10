@@ -392,7 +392,7 @@
   }
 
   /* ───── Sections ───── */
-  /* ───── Trip charge banner (every program view) ───── */
+  /* ───── Mileage banner (above the labor section of each program) ───── */
   .trip-band{background:var(--orange);color:var(--ink);padding:24px 24px 26px;border-bottom:5px solid var(--orange-deep)}
   .trip-band-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(260px,360px);gap:18px 32px;align-items:center}
   .trip-tag{display:inline-block;background:var(--ink);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:5px;margin-bottom:10px}
@@ -404,6 +404,8 @@
   .trip-rate-v{font-family:"Archivo Black",sans-serif;font-size:30px;line-height:1.1;color:var(--orange-deep);margin:4px 0}
   .trip-rate-v small{font-size:18px}
   .trip-rate-n{font-size:14px;line-height:1.4;color:var(--ink)}
+  .trip-band-inset{border-radius:14px;margin:0 0 32px}
+  .trip-band-inset .trip-band-inner{max-width:none}
   @media (max-width:720px){.trip-band-inner{grid-template-columns:1fr}}
   section { padding: 72px 24px; }
   .container { max-width: 1200px; margin: 0 auto; }
@@ -1819,42 +1821,6 @@
 </section>
 
 
-<!-- ───── Trip charge banner ───── -->
-<aside class="trip-band" aria-label="Trip charge for jobs more than 30 miles from your store">
-  <div class="trip-band-inner">
-    <div>
-      <span class="trip-tag">Attention team</span>
-      <h2>More than 30 miles from your store? Add the trip charge.</h2>
-      <p>If the measure or any installation is more than 30 miles from your store, <strong>add the mileage and trip charge when you create the measure or the PO.</strong></p>
-    </div>
-    <div class="trip-rate ca-only appliance-only">
-      <div class="trip-rate-k">California appliances</div>
-      <div class="trip-rate-v">$1.75 <small>/ mile</small></div>
-      <div class="trip-rate-n">Outside the standard delivery area.</div>
-    </div>
-    <div class="trip-rate or-only appliance-only">
-      <div class="trip-rate-k">Oregon appliances</div>
-      <div class="trip-rate-v">$1.75 <small>/ mile</small></div>
-      <div class="trip-rate-n">Past the first 30 miles.</div>
-    </div>
-    <div class="trip-rate wa-only appliance-only">
-      <div class="trip-rate-k">Washington appliances</div>
-      <div class="trip-rate-v">$1.75 <small>/ mile</small></div>
-      <div class="trip-rate-n">Past the first 30 miles.</div>
-    </div>
-    <div class="trip-rate or-only kb-only">
-      <div class="trip-rate-k">Oregon kitchen &amp; bath</div>
-      <div class="trip-rate-v">$2 <small>/ mile</small> + $75 <small>trip</small></div>
-      <div class="trip-rate-n">Past the first 30 miles, counted there and back, plus the $75 trip charge.</div>
-    </div>
-    <div class="trip-rate wa-only kb-only">
-      <div class="trip-rate-k">Washington kitchen &amp; bath</div>
-      <div class="trip-rate-v">$3 <small>/ mile</small> + $150 <small>trip</small></div>
-      <div class="trip-rate-n">Past the first 30 miles, counted there and back, plus the $150 trip charge.</div>
-    </div>
-  </div>
-</aside>
-
 <!-- ───── How It Works ───── -->
 <section id="how" class="how appliance-only">
   <div class="container">
@@ -1938,6 +1904,32 @@
     </div>
   </div>
 </div>
+
+<!-- ───── Mileage banner ───── -->
+<aside class="trip-band" aria-label="Mileage fee for jobs more than 30 miles from your store">
+  <div class="trip-band-inner">
+    <div>
+      <span class="trip-tag">Attention team</span>
+      <h2>More than 30 miles from your store? Add the mileage.</h2>
+      <p>If the measure or any installation is more than 30 miles from your store, <strong>add the mileage fee when you create the measure or the PO.</strong></p>
+    </div>
+    <div class="trip-rate ca-only appliance-only">
+      <div class="trip-rate-k">California appliances</div>
+      <div class="trip-rate-v">$1.75 <small>/ mile</small></div>
+      <div class="trip-rate-n">Outside the standard delivery area.</div>
+    </div>
+    <div class="trip-rate or-only appliance-only">
+      <div class="trip-rate-k">Oregon appliances</div>
+      <div class="trip-rate-v">$1.75 <small>/ mile</small></div>
+      <div class="trip-rate-n">Past the first 30 miles.</div>
+    </div>
+    <div class="trip-rate wa-only appliance-only">
+      <div class="trip-rate-k">Washington appliances</div>
+      <div class="trip-rate-v">$1.75 <small>/ mile</small></div>
+      <div class="trip-rate-n">Past the first 30 miles.</div>
+    </div>
+  </div>
+</aside>
 
 <!-- ───── Pricing Lookup ───── -->
 <section id="pricing" class="lookup appliance-only">
@@ -2112,6 +2104,27 @@
         <li>Haul-away included — except toilets, which are a separate add-on</li>
       </ul>
     </div>
+
+    <!-- ───── Mileage banner ───── -->
+    <aside class="trip-band trip-band-inset" aria-label="Mileage fee for jobs more than 30 miles from your store">
+      <div class="trip-band-inner">
+        <div>
+          <span class="trip-tag">Attention team</span>
+          <h2>More than 30 miles from your store? Add the mileage.</h2>
+          <p>If the measure or any installation is more than 30 miles from your store, <strong>add the mileage fee when you create the measure or the PO.</strong></p>
+        </div>
+        <div class="trip-rate or-only">
+          <div class="trip-rate-k">Oregon kitchen &amp; bath</div>
+          <div class="trip-rate-v">$2 <small>/ mile</small></div>
+          <div class="trip-rate-n">Past the first 30 miles, counted there and back.</div>
+        </div>
+        <div class="trip-rate wa-only">
+          <div class="trip-rate-k">Washington kitchen &amp; bath</div>
+          <div class="trip-rate-v">$3 <small>/ mile</small></div>
+          <div class="trip-rate-n">Past the first 30 miles, counted there and back.</div>
+        </div>
+      </div>
+    </aside>
 
     <div class="kb-block">
       <h3 class="kb-h">Labor SKUs</h3>
