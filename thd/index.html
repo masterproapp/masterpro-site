@@ -1645,7 +1645,7 @@
   </div>
 </div>
 
-<!-- NEW pop-up for associates: automatic customer call + email (opens every time /thd is opened) -->
+<!-- Landing pop-up (opens every time /thd is opened): online scheduling link + PO notes message -->
 <style>
   .gn-wrap{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,10,.68);overflow-y:auto}
   body.gn-open .gn-wrap{display:flex}
@@ -1671,6 +1671,14 @@
   .gn-ok{display:block;width:100%;margin-top:22px;border:0;background:var(--orange);color:#fff;font-family:"Archivo Black",sans-serif;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:14px 20px;border-radius:8px;cursor:pointer}
   .gn-ok:hover{background:var(--orange-deep)}
   .gn-x{position:absolute;top:18px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:#f1ede4;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+  .gn-sched-btn{display:block;margin-top:18px;background:var(--orange);color:#fff;text-decoration:none;text-align:center;font-family:"Archivo Black",sans-serif;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:14px 20px;border-radius:8px}
+  .gn-sched-btn:hover{background:var(--orange-deep)}
+  .gn-sched-url{display:block;margin-top:8px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--orange-deep);text-decoration:none;word-break:break-all}
+  .gn-split{border:0;border-top:1px dashed #d9d2c3;margin:24px 0 18px}
+  .gn-sub{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--ink);padding:5px 10px;border-radius:5px}
+  .gn-lead-sm{margin:12px 0 0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(16px,4.4vw,18px);line-height:1.3;color:var(--ink)}
+  .gn-lead-sm b{font-weight:400;color:var(--orange)}
+  .gn-card .gn-say{margin-top:14px}
   @media (max-width:430px){.gn-wrap{padding:10px}.gn-body{padding:26px 22px 22px}.gn-p{font-size:14.5px}}
 </style>
 <div class="gn-wrap" id="gnWrap" role="dialog" aria-modal="true" aria-labelledby="gnTitle">
@@ -1678,11 +1686,16 @@
     <div class="gn-band"></div>
     <button type="button" class="gn-x" data-gn-close aria-label="Close">&times;</button>
     <div class="gn-body">
-      <span class="gn-tag" id="gnTitle">Attention</span>
-      <p class="gn-h2">Sales Associates</p>
-      <p class="gn-lead">The best way to reach us about anything is through the <b>Notes in the PO</b>.</p>
-      <hr class="gn-rule">
-      <p class="gn-p">We get a notification and will respond within 2 business days.</p>
+      <span class="gn-tag" id="gnTitle">New</span>
+      <p class="gn-h">Great news<span>!</span></p>
+      <p class="gn-lead">Anyone can now schedule a <b>measure</b> or an <b>installation</b> using our availability.</p>
+      <p class="gn-p" style="margin-top:12px">Open the link, enter the Home Depot PO and the customer's ZIP code, and pick a day.</p>
+      <a class="gn-sched-btn" href="/thd/schedule" target="_blank" rel="noopener">Schedule now</a>
+      <a class="gn-sched-url" href="/thd/schedule" target="_blank" rel="noopener">www.masterpro.app/thd/schedule</a>
+      <hr class="gn-split">
+      <span class="gn-sub">Attention &middot; Sales Associates</span>
+      <p class="gn-lead-sm">The best way to reach us about anything is through the <b>Notes in the PO</b>.</p>
+      <p class="gn-p" style="margin-top:8px">We get a notification and will respond within 2 business days.</p>
       <div class="gn-say"><b>Please note</b>You will not get a notification in OrderUp, so please keep track of your POs manually and coordinate the sale with your customer.</div>
       <button type="button" class="gn-ok" data-gn-close>Got it</button>
     </div>
