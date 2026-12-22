@@ -46,3 +46,16 @@
   to = "https://thd-po-extractor-production.up.railway.app/book"
   status = 302
   force = true
+
+# Short link for Home Depot stores to book a Product Knowledge (PK) session
+[[redirects]]
+  from = "/thd/pk"
+  to = "https://calendar.app.google/6ZZPLShL1QBeQ72bA"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/thd/pk/"
+  to = "https://calendar.app.google/6ZZPLShL1QBeQ72bA"
+  status = 302
+  force = true

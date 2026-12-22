@@ -1674,6 +1674,9 @@
   .gn-sched-btn{display:block;margin-top:18px;background:var(--orange);color:#fff;text-decoration:none;text-align:center;font-family:"Archivo Black",sans-serif;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:14px 20px;border-radius:8px}
   .gn-sched-btn:hover{background:var(--orange-deep)}
   .gn-sched-url{display:block;margin-top:8px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--orange-deep);text-decoration:none;word-break:break-all}
+  .gn-pk-btn{display:block;margin-top:14px;background:#fff;color:var(--orange-deep);border:2px solid var(--orange);text-decoration:none;text-align:center;font-family:"Archivo Black",sans-serif;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:11px 18px;border-radius:8px}
+  .gn-pk-btn:hover{background:var(--orange);color:#fff}
+  .gn-sub-pk{background:var(--orange)}
   .gn-split{border:0;border-top:1px dashed #d9d2c3;margin:24px 0 18px}
   .gn-sub{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--ink);padding:5px 10px;border-radius:5px}
   .gn-lead-sm{margin:12px 0 0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(16px,4.4vw,18px);line-height:1.3;color:var(--ink)}
@@ -1692,6 +1695,12 @@
       <p class="gn-p" style="margin-top:12px">Open the link, enter the Home Depot PO and the customer's ZIP code, and pick a day.</p>
       <a class="gn-sched-btn" href="/thd/schedule" target="_blank" rel="noopener">Schedule now</a>
       <a class="gn-sched-url" href="/thd/schedule" target="_blank" rel="noopener">www.masterpro.app/thd/schedule</a>
+      <hr class="gn-split">
+      <span class="gn-sub gn-sub-pk">Product Knowledge &middot; All stores</span>
+      <p class="gn-lead-sm">Book a <b>PK</b> for your team, <b>every weekday</b>.</p>
+      <p class="gn-p" style="margin-top:8px">Appliances or Plumbing, 60 minutes on Google Meet, Monday to Friday. Open to every Home Depot store, starting January 4.</p>
+      <a class="gn-pk-btn" href="/thd/pk" target="_blank" rel="noopener">Book a PK</a>
+      <a class="gn-sched-url" href="/thd/pk" target="_blank" rel="noopener">www.masterpro.app/thd/pk</a>
       <hr class="gn-split">
       <span class="gn-sub">Attention &middot; Sales Associates</span>
       <p class="gn-lead-sm">The best way to reach us about anything is through the <b>Notes in the PO</b>.</p>
@@ -2463,27 +2472,12 @@
 
     <div class="programs-grid">
       <div class="prog-card">
-        <div class="prog-eyebrow">Product Knowledge · On Request</div>
-        <h3>Book a PK at your store.</h3>
-        <p>We'll come to your location and walk your team through the install program — what's included, how to quote add-ons, what to ring at the register, and how to handle the questions that come up most. Available to any Home Depot store on request.</p>
-        <form class="pk-form" name="pk-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="pk-request">
-          <p class="pk-hp"><label>Leave blank <input name="bot-field"></label></p>
-          <input type="hidden" name="region" id="pkRegion" value="">
-          <div class="pk-row">
-            <label>Store # / City<input type="text" name="store" required placeholder="e.g. 6632 — San Leandro"></label>
-            <label>Your name<input type="text" name="name" required placeholder="First and last"></label>
-          </div>
-          <div class="pk-row">
-            <label>Email<input type="email" name="email" required placeholder="you@homedepot.com"></label>
-            <label>Phone <span class="opt">(optional)</span><input type="tel" name="phone" placeholder="(555) 555-5555"></label>
-          </div>
-          <label>Preferred days / times<input type="text" name="preferred" placeholder="e.g. Tue or Thu mornings"></label>
-          <label>Anything specific you want covered? <span class="opt">(optional)</span><textarea name="notes" rows="2" placeholder="New associates, built-ins, add-on quoting…"></textarea></label>
-          <button type="submit" class="prog-cta pk-submit">Request a PK Session <span class="arrow">→</span></button>
-          <div class="pk-status" id="pkStatus" role="status"></div>
-          <div class="prog-url">Or email <a href="mailto:thd-appliance-support@masterpro.app">thd-appliance-support@masterpro.app</a></div>
-        </form>
+        <div class="prog-eyebrow">Product Knowledge · Every Weekday</div>
+        <h3>Book a PK for your store.</h3>
+        <p>Pick a time that works for your team and we'll walk you through the install program on Google Meet: what's included, how to quote add-ons, what to ring at the register, and the questions that come up most. Choose an Appliances PK or a Plumbing PK (60 minutes each), Monday to Friday. Open to every Home Depot store, starting January 4.</p>
+        <a class="prog-cta" href="/thd/pk" target="_blank" rel="noopener">Book a PK <span class="arrow">→</span></a>
+        <div class="prog-url"><a href="/thd/pk" target="_blank" rel="noopener" style="color:var(--orange-deep)">www.masterpro.app/thd/pk</a></div>
+        <div class="prog-url">Questions? Email <a href="mailto:thd-appliance-support@masterpro.app" style="color:var(--orange-deep)">thd-appliance-support@masterpro.app</a></div>
       </div>
 
       <div class="prog-card dark ca-only">
