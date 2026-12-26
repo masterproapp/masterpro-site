@@ -1570,81 +1570,6 @@
   </div>
 </div>
 
-<!-- Ask about a measure: form opened from the Talking Points Q&A -->
-<style>
-  .ask-modal{position:fixed;inset:0;z-index:250;display:none;align-items:center;justify-content:center;padding:20px 14px;background:rgba(10,10,10,.68);overflow-y:auto}
-  .ask-modal.open{display:flex}
-  body.ask-modal-on{overflow:hidden}
-  .ask-modal-box{position:relative;flex:none;width:min(640px,100%);margin:auto;background:#f4f1ea;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-  .ask-modal-top{background:#fff;border-top:6px solid var(--orange);padding:22px 64px 18px 28px}
-  .ask-modal-h{margin:0;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(20px,5vw,24px);line-height:1.15;color:#141414}
-  .ask-modal-x{position:absolute;top:18px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:#f1ede4;color:#141414;font-size:22px;line-height:1;cursor:pointer}
-  .ask-modal .ask-card{border-radius:0}
-  .tip-ask{margin-top:14px;display:inline-block;border:0;background:var(--orange);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:11px 18px;border-radius:6px;cursor:pointer}
-  .tip-ask:hover{background:var(--orange-deep)}
-  @media (max-width:560px){.ask-modal-top{padding:20px 58px 16px 18px}}
-</style>
-<div class="ask-modal" id="askModal" role="dialog" aria-modal="true" aria-labelledby="askModalTitle">
-  <div class="ask-modal-box">
-    <div class="ask-modal-top">
-      <p class="ask-modal-h" id="askModalTitle">Question about a measure</p>
-    </div>
-    <button type="button" class="ask-modal-x" data-ask-close aria-label="Close">&times;</button>
-      <div class="ask-card">
-        <div class="ask-head">
-          <p class="ask-sub">For questions and clarification on a measure that has <strong>already been performed</strong> — not for scheduling or availability. The response goes to the <strong>Notes section of the PO in OrderUp</strong>.</p>
-        </div>
-
-        <form class="ask-form" name="measure-question" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
-          <input type="hidden" name="form-name" value="measure-question">
-          <input type="hidden" name="subject" value="MEASURE QUESTION">
-          <p class="ask-hp"><label>Leave blank <input name="bot-field"></label></p>
-          <div class="ask-row">
-            <label>PO #<input type="text" name="po" required placeholder="Home Depot PO number"></label>
-            <label>Store #<input type="text" name="store" required placeholder="e.g. 6632"></label>
-          </div>
-
-          <label>Customer full name<input type="text" name="customer" required placeholder="First and last"></label>
-          <label>Customer address<input type="text" name="address" required placeholder="Street, city, state, ZIP"></label>
-
-          <div class="ask-row">
-            <label>Associate name<input type="text" name="associate" required placeholder="Your first and last name"></label>
-            <label>Your email<input type="email" name="email" required placeholder="you@homedepot.com"></label>
-          </div>
-
-          <label>Your question<textarea name="question" required rows="4" placeholder="What would you like clarified about this measure?"></textarea></label>
-
-          <label class="ask-file">Attachments <span class="opt">(optional — photos, PDFs, screenshots)</span>
-            <span class="ask-drop" id="askDrop" tabindex="0" role="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-              </svg>
-              <span class="ask-drop-t"><b>Choose files</b> — photos of the space, the measure sheet, a screenshot</span>
-            </span>
-            <input type="file" name="attachments" id="askFiles" multiple accept="image/*,.pdf,.heic,.doc,.docx,.xls,.xlsx,.txt">
-          </label>
-          <div class="ask-files" id="askFileList"></div>
-
-          <div class="ask-foot">
-            <button type="submit" class="ask-submit" id="askSubmit">Send question →</button>
-            <span class="ask-note">Goes straight to the measures team</span>
-          </div>
-          <div class="ask-status" id="askStatus" role="status"></div>
-        </form>
-
-        <div class="ask-done" id="askDone" hidden>
-          <div class="ask-done-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <h3 class="ask-done-h">Question sent.</h3>
-          <p class="ask-done-p">We have your question on <strong id="donePo"></strong>. The response goes to the <strong>Notes section of the PO in OrderUp</strong>, and a copy to <strong id="doneEmail"></strong>.</p>
-          <p class="ask-done-sub">Nothing else to do — check the PO notes for the answer.</p>
-          <button type="button" class="ask-again" id="askAgain">Ask about another measure</button>
-        </div>
-      </div>
-  </div>
-</div>
-
 <!-- Landing pop-up (opens every time /thd is opened): online scheduling link + PO notes message -->
 <style>
   .gn-wrap{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,10,.68);overflow-y:auto}
@@ -2336,8 +2261,8 @@
 
     <div class="tips-grid">
       <div class="tip">
-        <div class="tip-q"><span class="qmark">Q</span><span>"What if I have a question about a measure?"</span></div>
-        <div class="tip-a">Use the measure question form. It's for questions and clarification on a measure that has <strong>already been performed</strong>, not for scheduling or availability. Fill in the PO, store and customer details and your question, and attach photos if you have them. The response goes to the <strong>Notes section of the PO in OrderUp</strong>.<br><button type="button" class="tip-ask" data-ask-open>Ask about a measure &rarr;</button></div>
+        <div class="tip-q"><span class="qmark">Q</span><span>"What if I have a question?"</span></div>
+        <div class="tip-a">Ask everything through the <strong>store notes inside the PO</strong>: measures, scheduling, pricing or anything else about the job. We answer in the same notes, so please check the PO for our reply.</div>
       </div>
       <div class="tip">
         <div class="tip-q"><span class="qmark">Q</span><span>"Why do I need a measurement visit?"</span></div>
@@ -2458,7 +2383,7 @@
     </div>
 
     <div class="permit-foot">
-      Not sure whether a job needs a permit? Ask before you promise a date. Add a store note inside the PO or e-mail <a href="mailto:thd-appliance-support@masterpro.app">thd-appliance-support@masterpro.app</a> and we will confirm for that address.
+      Not sure whether a job needs a permit? Ask before you promise a date. Add a store note inside the PO and we will confirm for that address.
     </div>
   </div>
 </section>
@@ -2477,7 +2402,7 @@
         <p>Pick a time that works for your team and we'll walk you through the install program on Google Meet: what's included, how to quote add-ons, what to ring at the register, and the questions that come up most. Choose an Appliances PK or a Plumbing PK (60 minutes each), Monday to Friday. Open to every Home Depot store, starting January 4.</p>
         <a class="prog-cta" href="/thd/pk" target="_blank" rel="noopener">Book a PK <span class="arrow">→</span></a>
         <div class="prog-url"><a href="/thd/pk" target="_blank" rel="noopener" style="color:var(--orange-deep)">www.masterpro.app/thd/pk</a></div>
-        <div class="prog-url">Questions? Email <a href="mailto:thd-appliance-support@masterpro.app" style="color:var(--orange-deep)">thd-appliance-support@masterpro.app</a></div>
+        <div class="prog-url">Questions? Use the store notes inside the PO.</div>
       </div>
 
       <div class="prog-card dark ca-only">
@@ -2513,10 +2438,6 @@
         <div class="contact-label">Customer Support Line</div>
         <div class="contact-value"><a href="tel:+18778982668">1-877-898-2668</a></div>
         <div class="contact-note">This line is for customers. It is not a sales support line.</div>
-      </div>
-      <div class="contact-row">
-        <div class="contact-label">Email</div>
-        <div class="contact-value"><a href="mailto:thd-appliance-support@masterpro.app">thd-appliance-support@masterpro.app</a></div>
       </div>
       <div class="contact-row contact-escalation or-only appliance-only">
         <div class="contact-label">Oregon Escalations &middot; Appliances</div>
@@ -2584,138 +2505,6 @@
     });
   })();
 
-
-  // ─── PK request form ──────────────────────────────────────
-  (function () {
-    const form = document.querySelector('.pk-form');
-    if (!form) return;
-    const status = document.getElementById('pkStatus');
-    const regionField = document.getElementById('pkRegion');
-    const btn = form.querySelector('.pk-submit');
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      regionField.value = document.body.getAttribute('data-state') || '';
-      status.className = 'pk-status';
-      status.textContent = 'Sending…';
-      btn.disabled = true;
-
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString()
-      })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        form.reset();
-        status.className = 'pk-status ok';
-        status.textContent = '✓ Request sent. We\'ll reach out to schedule.';
-      })
-      .catch(function () {
-        status.className = 'pk-status err';
-        status.innerHTML = 'Couldn\'t send — please email <a href="mailto:thd-appliance-support@masterpro.app">thd-appliance-support@masterpro.app</a>.';
-      })
-      .finally(function () { btn.disabled = false; });
-    });
-  })();
-
-  // ─── Ask about a measure ──────────────────────
-  (function () {
-    const form = document.querySelector('.ask-form');
-    if (!form) return;
-    const files  = document.getElementById('askFiles');
-    const list   = document.getElementById('askFileList');
-    const drop   = document.getElementById('askDrop');
-    const status = document.getElementById('askStatus');
-    const btn    = document.getElementById('askSubmit');
-    const done   = document.getElementById('askDone');
-    const modal  = document.getElementById('askModal');
-
-    function openAsk() {
-      modal.classList.add('open');
-      document.body.classList.add('ask-modal-on');
-      modal.scrollTop = 0;
-      const po = form.querySelector('[name=po]');
-      if (po && !form.hidden) po.focus();
-    }
-    function closeAsk() {
-      modal.classList.remove('open');
-      document.body.classList.remove('ask-modal-on');
-    }
-    document.querySelectorAll('[data-ask-open]').forEach(function (el) { el.addEventListener('click', openAsk); });
-    modal.querySelectorAll('[data-ask-close]').forEach(function (el) { el.addEventListener('click', closeAsk); });
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeAsk(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeAsk(); });
-
-    document.getElementById('askAgain').addEventListener('click', function () {
-      done.hidden = true;
-      form.hidden = false;
-      document.querySelector('.ask-head').hidden = false;
-      form.querySelector('[name=po]').focus();
-    });
-    const MAX_BYTES = 8 * 1024 * 1024;   // Netlify form upload ceiling
-
-    function kb(n) {
-      return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB'
-                         : (n / 1048576).toFixed(1) + ' MB';
-    }
-
-    drop.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); files.click(); }
-    });
-
-    files.addEventListener('change', function () {
-      const f = Array.prototype.slice.call(files.files);
-      if (!f.length) { list.textContent = ''; return; }
-      let total = 0;
-      const names = f.map(function (x) { total += x.size; return x.name + ' (' + kb(x.size) + ')'; });
-      list.textContent = names.join('  \u00b7  ');
-      if (total > MAX_BYTES) {
-        status.className = 'ask-status err';
-        status.textContent = 'Those files total ' + kb(total) + '. Please keep attachments under 8 MB \u2014 remove one or send a smaller photo.';
-      } else {
-        status.className = 'ask-status';
-        status.textContent = '';
-      }
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      let total = 0;
-      Array.prototype.forEach.call(files.files, function (x) { total += x.size; });
-      if (total > MAX_BYTES) {
-        status.className = 'ask-status err';
-        status.textContent = 'Attachments total ' + kb(total) + ' \u2014 please keep them under 8 MB and try again.';
-        return;
-      }
-
-      status.className = 'ask-status';
-      status.textContent = 'Sending\u2026';
-      btn.disabled = true;
-
-      // multipart POST \u2014 no Content-Type header, the browser sets the boundary
-      fetch('/', { method: 'POST', body: new FormData(form) })
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          document.getElementById('donePo').textContent    = 'PO ' + (form.po.value || '\u2014');
-          document.getElementById('doneEmail').textContent  = form.email.value;
-          form.reset();
-          list.textContent = '';
-          status.className = 'ask-status';
-          status.textContent = '';
-          form.hidden = true;
-          document.querySelector('.ask-head').hidden = true;
-          done.hidden = false;
-          done.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        })
-        .catch(function () {
-          status.className = 'ask-status err';
-          status.textContent = 'Couldn\u2019t send \u2014 please check your connection and try again.';
-        })
-        .finally(function () { btn.disabled = false; });
-    });
-  })();
 
   // ─── Pricing data ─────────────────────────────────────────
   const PRICING = [
