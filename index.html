@@ -68,7 +68,7 @@ a{color:inherit}button{font:inherit;color:inherit;-webkit-tap-highlight-color:tr
 .ba{display:inline-flex;margin-top:12px;background:rgb(255 255 255/.14)}
 .talk-to{min-height:46px;margin:12px 0 0 10px;padding-inline:18px;font-size:18px;background:var(--lit);vertical-align:top}.talk-to:hover{background:#fff}.ba button{min-height:46px;padding:2px 20px 0;border:0;background:none;font:600 18px/1 var(--big);letter-spacing:-.01em;cursor:pointer}.ba [aria-pressed=true]{background:#fff;color:var(--ink)}
 /* first and last screens: words in the sky, buttons over the water */
-.open .card,.close .card{flex-direction:column;justify-content:space-between;align-items:stretch;padding-top:calc(86px + env(safe-area-inset-top))}
+.open .card,.close .card{flex-direction:column;justify-content:space-between;align-items:stretch;padding-top:calc(98px + env(safe-area-inset-top))}
 .open .card::before{inset:0 0 58%;background:linear-gradient(rgb(6 16 34/.62),rgb(6 16 34/.42) 60%,rgb(6 16 34/0))}
 .open h1,.close h2{font-size:clamp(48px,14.2vw,72px);line-height:.88}
 .open p,.close p{max-width:24em;margin-top:12px;font-size:17px;line-height:1.4}
@@ -299,7 +299,7 @@ const kept={};function get2(f,k){if(kept[f]){im[k]=kept[f];dirty=true}else get(f
 function rooms(k){for(const q of[k,k+1])if(q>=0&&q<9){get('on'+q,i=>im.on[q]=i);get('em'+q,i=>im.em[q]=i)}if(k>6)get2((P.tall?'tall':'wide')+'-day','day')}
 const st={all:0,day:0,li:Array(9).fill(0),dn:Array(9).fill(0)},to={all:1,day:0,li:Array(9).fill(0),dn:Array(9).fill(0)};
 let now=-2,since=0,held=false,intro=0;
-function size(force){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);const w=Math.round(r.width*d),h=Math.round(r.height*d);if(w==CW&&h==CH&&!force)return;const t=P&&P.tall;CW=cv.width=w;CH=cv.height=h;const hs=e=>Math.max(0,...$$(e).map(q=>q.offsetHeight||0));P=places(w,h,d,$('.card').offsetHeight||innerHeight,(hs('.open .txt,.close .txt')||185)+100,hs('.room .txt')||300);if(P.tall!==t)pictures();cam=null;where();dirty=true}
+function size(force){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);const w=Math.round(r.width*d),h=Math.round(r.height*d);if(w==CW&&h==CH&&!force)return;const t=P&&P.tall;CW=cv.width=w;CH=cv.height=h;const hs=e=>Math.max(0,...$$(e).map(q=>q.offsetHeight||0));P=places(w,h,d,$('.card').offsetHeight||innerHeight,(hs('.open .txt,.close .txt')||185)+112,hs('.room .txt')||300);if(P.tall!==t)pictures();cam=null;where();dirty=true}
 /* which two steps the page is between */
 let box=[],VH=innerHeight;const measure=()=>{VH=tallness();const y=scrollY;box=steps.map(s=>{const r=s.getBoundingClientRect();return[r.top+y,r.height]})};
 const tallness=()=>$('.card').offsetHeight||innerHeight;
