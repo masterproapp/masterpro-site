@@ -37,9 +37,9 @@ a{color:inherit}button{font:inherit;color:inherit;-webkit-tap-highlight-color:tr
 .btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.o:hover{background:#fff;color:var(--ink)}.lightside .btn.o:hover{background:var(--ink);color:#fff}
 
 /* top: the logo is the menu */
-.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) var(--gut) 0;pointer-events:none}
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) var(--gut) 0;pointer-events:none}
 .bar>*{pointer-events:auto}
-.mark{width:56px;height:56px;padding:0;border:0;background:none;cursor:pointer;box-shadow:0 0 0 1px rgb(255 255 255/.16)}
+.mark{width:56px;height:56px;margin:6px;padding:0;border:0;background:none;cursor:pointer;box-shadow:0 0 0 6px #fff}.mark:focus-visible{outline-offset:9px}
 .mark path{fill:#6b7178;transition:fill .5s}.mark path.was{fill:#d9d4ca}.mark path.now{fill:#fff}.mark.full path{fill:#fff}
 .bar .btn{min-height:48px;padding:2px 20px 0;font-size:19px;background:var(--ink);color:#fff;box-shadow:0 0 0 1px rgb(255 255 255/.16)}.bar .btn:hover{background:#fff;color:var(--ink)}
 .menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:calc(12px + env(safe-area-inset-top)) var(--gut) 28px;border:0;background:var(--wall);color:#fff;overflow-y:auto;overscroll-behavior:contain}
