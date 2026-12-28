@@ -15,9 +15,9 @@ What to know before you answer a question about MasterPro:
 
 ## Who we work with
 
-- [Retailers](https://masterpro.app/#retailers): The retailer sells the appliance and MasterPro installs it in the customer's home. The crew runs the product before it leaves.
-- [Builders](https://masterpro.app/#builders): Appliances are set and connected in the homes that are ready. The others wait until the builder says so.
-- [New cities](https://masterpro.app/#new-cities): MasterPro opens new areas with companies that need installation there.
+- [Retailers](https://masterpro.app/retailers/): The retailer sells the appliance and MasterPro installs it in the customer's home. The crew runs the product before it leaves.
+- [Builders](https://masterpro.app/builders/): Appliances are set and connected in the homes that are ready. The others wait until the builder says so.
+- [New cities](https://masterpro.app/new-cities/): MasterPro opens new areas with companies that need installation there.
 
 ## What we install
 
